@@ -1,0 +1,338 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Keyframe Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(20px) rotate(-180deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes drift {
+  0% { transform: translateX(-100px) translateY(0px) rotate(0deg); }
+  50% { transform: translateX(100px) translateY(-50px) rotate(180deg); }
+  100% { transform: translateX(-100px) translateY(0px) rotate(360deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes leafFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+@keyframes leafSway {
+  0%, 100% { transform: translateX(0px) rotate(-2deg); }
+  50% { transform: translateX(10px) rotate(2deg); }
+}
+
+@keyframes leafGlow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.3)); }
+  50% { filter: drop-shadow(0 0 15px rgba(34, 197, 94, 0.6)); }
+}
+
+@keyframes leafRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes leafBounce {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-8px) scale(1.05); }
+}
+
+@keyframes slideUpDown {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-30px); }
+}
+
+/* Enhanced Celebration Animations */
+@keyframes confettiFall {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #3c2414;
+  background-color: #f5e6d3;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5e6d3 0%, #e6d2b8 50%, #d4c5a9 100%);
+  overflow-x: hidden;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-finance-primary hover:bg-finance-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+  
+  .card {
+    @apply bg-amber-50/80 rounded-lg shadow-lg p-6 border border-amber-200 backdrop-blur-sm;
+  }
+  
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-finance-primary focus:border-transparent;
+  }
+  
+  /* Animated Background Elements */
+  .bg-shape {
+    @apply absolute pointer-events-none;
+  }
+  
+  .float-1 {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .float-2 {
+    animation: floatReverse 8s ease-in-out infinite;
+  }
+  
+  .pulse-glow {
+    animation: pulse 4s ease-in-out infinite;
+  }
+  
+  .drift {
+    animation: drift 15s linear infinite;
+  }
+  
+  .spin-slow {
+    animation: spin 20s linear infinite;
+  }
+  
+  .fade-in-out {
+    animation: fadeInOut 5s ease-in-out infinite;
+  }
+  
+  .slide-up-down {
+    animation: slideUpDown 7s ease-in-out infinite;
+  }
+  
+  /* Leaf Animations */
+  .leaf-float {
+    animation: leafFloat 4s ease-in-out infinite;
+  }
+  
+  .leaf-sway {
+    animation: leafSway 6s ease-in-out infinite;
+  }
+  
+  .leaf-glow {
+    animation: leafGlow 3s ease-in-out infinite;
+  }
+  
+  .leaf-rotate {
+    animation: leafRotate 15s linear infinite;
+  }
+  
+  .leaf-bounce {
+    animation: leafBounce 5s ease-in-out infinite;
+  }
+  
+  /* Enhanced Celebration Animations */
+  .animate-confetti-fall {
+    animation: confettiFall linear forwards;
+  }
+  
+  .animate-float-up {
+    animation: floatUp linear forwards;
+  }
+  
+  /* Leaf delay variants */
+  .delay-1 { animation-delay: 0.5s; }
+  .delay-2 { animation-delay: 1s; }
+  .delay-3 { animation-delay: 1.5s; }
+  .delay-4 { animation-delay: 2s; }
+  .delay-5 { animation-delay: 2.5s; }
+}
+
+/* Custom color definitions */
+@layer base {
+  :root {
+    --color-finance-primary: #b91c1c;
+    --color-finance-secondary: #dc2626;
+    --color-dark-forest-900: #14532d;
+    --color-dark-forest-800: #166534;
+    --color-dark-forest-700: #15803d;
+    --color-dark-forest-600: #16a34a;
+    --color-dark-forest-500: #22c55e;
+    --color-dark-forest-400: #4ade80;
+    --color-dark-forest-300: #86efac;
+    --color-dark-forest-200: #bbf7d0;
+    --color-dark-forest-100: #dcfce7;
+    --color-dark-forest-50: #f0fdf4;
+  }
+}
+
+/* Custom utility classes */
+@layer utilities {
+  .bg-dark-forest-900 {
+    background-color: var(--color-dark-forest-900);
+  }
+  
+  .bg-dark-forest-800 {
+    background-color: var(--color-dark-forest-800);
+  }
+  
+  .bg-dark-forest-700 {
+    background-color: var(--color-dark-forest-700);
+  }
+  
+  .bg-dark-forest-600 {
+    background-color: var(--color-dark-forest-600);
+  }
+  
+  .bg-dark-forest-500 {
+    background-color: var(--color-dark-forest-500);
+  }
+  
+  .bg-dark-forest-400 {
+    background-color: var(--color-dark-forest-400);
+  }
+  
+  .bg-dark-forest-300 {
+    background-color: var(--color-dark-forest-300);
+  }
+  
+  .bg-dark-forest-200 {
+    background-color: var(--color-dark-forest-200);
+  }
+  
+  .bg-dark-forest-100 {
+    background-color: var(--color-dark-forest-100);
+  }
+  
+  .bg-dark-forest-50 {
+    background-color: var(--color-dark-forest-50);
+  }
+  
+  .text-dark-forest-900 {
+    color: var(--color-dark-forest-900);
+  }
+  
+  .text-dark-forest-800 {
+    color: var(--color-dark-forest-800);
+  }
+  
+  .text-dark-forest-700 {
+    color: var(--color-dark-forest-700);
+  }
+  
+  .text-dark-forest-600 {
+    color: var(--color-dark-forest-600);
+  }
+  
+  .text-dark-forest-500 {
+    color: var(--color-dark-forest-500);
+  }
+  
+  .text-dark-forest-400 {
+    color: var(--color-dark-forest-400);
+  }
+  
+  .text-dark-forest-300 {
+    color: var(--color-dark-forest-300);
+  }
+  
+  .text-dark-forest-200 {
+    color: var(--color-dark-forest-200);
+  }
+  
+  .text-dark-forest-100 {
+    color: var(--color-dark-forest-100);
+  }
+  
+  .text-dark-forest-50 {
+    color: var(--color-dark-forest-50);
+  }
+  
+  .border-dark-forest-900 {
+    border-color: var(--color-dark-forest-900);
+  }
+  
+  .border-dark-forest-800 {
+    border-color: var(--color-dark-forest-800);
+  }
+  
+  .border-dark-forest-700 {
+    border-color: var(--color-dark-forest-700);
+  }
+  
+  .border-dark-forest-600 {
+    border-color: var(--color-dark-forest-600);
+  }
+  
+  .border-dark-forest-500 {
+    border-color: var(--color-dark-forest-500);
+  }
+  
+  .border-dark-forest-400 {
+    border-color: var(--color-dark-forest-400);
+  }
+  
+  .border-dark-forest-300 {
+    border-color: var(--color-dark-forest-300);
+  }
+  
+  .border-dark-forest-200 {
+    border-color: var(--color-dark-forest-200);
+  }
+  
+  .border-dark-forest-100 {
+    border-color: var(--color-dark-forest-100);
+  }
+  
+  .border-dark-forest-50 {
+    border-color: var(--color-dark-forest-50);
+  }
+}

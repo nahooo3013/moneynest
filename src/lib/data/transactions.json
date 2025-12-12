@@ -1,0 +1,122 @@
+[
+  {
+    "id": "trans_1",
+    "type": "income",
+    "amount": 5000000,
+    "category": "1",
+    "date": "2024-01-15",
+    "notes": "Gaji pokok + tunjangan"
+  },
+  {
+    "id": "trans_2",
+    "type": "income",
+    "amount": 2000000,
+    "category": "2",
+    "date": "2024-01-20",
+    "notes": "Pembayaran tahap pertama"
+  },
+  {
+    "id": "trans_3",
+    "type": "income",
+    "amount": 500000,
+    "category": "3",
+    "date": "2024-01-25",
+    "notes": "Dividen kuartal Q4 2023"
+  },
+  {
+    "id": "trans_4",
+    "type": "expense",
+    "amount": 300000,
+    "category": "4",
+    "date": "2024-01-16",
+    "notes": "Belanja mingguan"
+  },
+  {
+    "id": "trans_5",
+    "type": "expense",
+    "amount": 200000,
+    "category": "5",
+    "date": "2024-01-17",
+    "notes": "Full tank untuk seminggu"
+  },
+  {
+    "id": "trans_6",
+    "type": "expense",
+    "amount": 500000,
+    "category": "6",
+    "date": "2024-01-18",
+    "notes": "Kemeja dan celana formal"
+  },
+  {
+    "id": "trans_7",
+    "type": "expense",
+    "amount": 150000,
+    "category": "7",
+    "date": "2024-01-19",
+    "notes": "Film terbaru dengan keluarga"
+  },
+  {
+    "id": "trans_8",
+    "type": "expense",
+    "amount": 300000,
+    "category": "8",
+    "date": "2024-01-21",
+    "notes": "Scaling dan konsultasi rutin"
+  },
+  {
+    "id": "trans_9",
+    "type": "expense",
+    "amount": 200000,
+    "category": "9",
+    "date": "2024-01-22",
+    "notes": "Subscription 3 bulan"
+  },
+  {
+    "id": "trans_10",
+    "type": "expense",
+    "amount": 100000,
+    "category": "10",
+    "date": "2024-01-23",
+    "notes": "Sumbangan untuk panti asuhan"
+  },
+  {
+    "id": "trans_11",
+    "type": "expense",
+    "amount": 0,
+    "category": "4",
+    "date": "2024-01-26",
+    "notes": "Dinner dengan teman"
+  },
+  {
+    "id": "trans_12",
+    "type": "income",
+    "amount": 0,
+    "category": "2",
+    "date": "2024-01-28",
+    "notes": "Pembayaran jasa konsultasi"
+  },
+  {
+    "id": "trans_13",
+    "type": "income",
+    "amount": 0,
+    "category": "11",
+    "date": "2024-01-29",
+    "notes": "Sisa uang yang dapat dialokasikan untuk tabungan"
+  },
+  {
+    "id": "trans_14",
+    "type": "income",
+    "amount": 250000,
+    "category": "11",
+    "date": "2024-01-30",
+    "notes": "Tabungan minggu pertama"
+  },
+  {
+    "id": "trans_15",
+    "type": "income",
+    "amount": 350000,
+    "category": "11",
+    "date": "2024-01-31",
+    "notes": "Tabungan minggu kedua"
+  }
+]

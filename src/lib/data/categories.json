@@ -1,0 +1,13 @@
+[
+  { "id": "1", "name": "Gaji", "color": "#059669", "type": "income" },
+  { "id": "2", "name": "Freelance", "color": "#10b981", "type": "income" },
+  { "id": "3", "name": "Investasi", "color": "#3b82f6", "type": "income" },
+  { "id": "4", "name": "Makan", "color": "#ef4444", "type": "expense" },
+  { "id": "5", "name": "Transportasi", "color": "#f97316", "type": "expense" },
+  { "id": "6", "name": "Belanja", "color": "#8b5cf6", "type": "expense" },
+  { "id": "7", "name": "Hiburan", "color": "#ec4899", "type": "expense" },
+  { "id": "8", "name": "Kesehatan", "color": "#06b6d4", "type": "expense" },
+  { "id": "9", "name": "Pendidikan", "color": "#84cc16", "type": "expense" },
+  { "id": "10", "name": "Lainnya", "color": "#6b7280", "type": "both" },
+  { "id": "11", "name": "Tabungan", "color": "#16a34a", "type": "both" }
+]

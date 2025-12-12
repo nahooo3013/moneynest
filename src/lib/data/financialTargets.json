@@ -1,0 +1,9 @@
+[
+  {
+    "id": "target_1",
+    "type": "savings",
+    "amount": 1000000,
+    "period": "monthly",
+    "active": true
+  }
+]
