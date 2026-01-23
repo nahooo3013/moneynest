@@ -178,8 +178,8 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center">
       <div>
-        <h1 class="text-3xl font-bold text-amber-900">Manajemen Kategori</h1>
-        <p class="mt-2 text-amber-700">Kelola kategori untuk transaksi Anda</p>
+        <h1 class="text-3xl font-bold text-white drop-shadow-md">Manajemen Kategori</h1>
+        <p class="mt-2 text-blue-200">Kelola kategori untuk transaksi Anda</p>
       </div>
       
       {#if !showForm}
@@ -199,8 +199,8 @@
         </h3>
 
         {#if errors.length > 0}
-          <div class="bg-red-50 border border-red-200 rounded-md p-3 mb-4">
-            <ul class="text-red-700 text-sm">
+          <div class="bg-red-900/20 border border-red-800/50 rounded-md p-3 mb-4">
+            <ul class="text-red-300 text-sm">
               {#each errors as error}
                 <li>• {error}</li>
               {/each}
@@ -212,7 +212,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- Name -->
             <div>
-              <label class="block text-sm font-medium text-amber-800 mb-1">
+              <label class="block text-sm font-medium text-slate-300 mb-1">
                 Nama Kategori
               </label>
               <input
@@ -225,7 +225,7 @@
 
             <!-- Color -->
             <div>
-              <label class="block text-sm font-medium text-amber-800 mb-1">
+              <label class="block text-sm font-medium text-slate-300 mb-1">
                 Warna
               </label>
               <div class="flex gap-2">
@@ -245,7 +245,7 @@
 
             <!-- Type -->
             <div>
-              <label class="block text-sm font-medium text-amber-800 mb-1">
+              <label class="block text-sm font-medium text-slate-300 mb-1">
                 Tipe Kategori
               </label>
               <select bind:value={formData.type} class="input-field">
@@ -276,26 +276,26 @@
       <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
         <!-- Income Categories -->
         <div class="card">
-          <h3 class="text-lg font-semibold mb-4 text-green-700">📈 Kategori Pemasukan</h3>
+          <h3 class="text-lg font-semibold mb-4 text-green-400">📈 Kategori Pemasukan</h3>
           {#if incomeCategories.length === 0}
             <p class="text-gray-500 text-center py-4">Belum ada kategori pemasukan</p>
           {:else}
             <div class="space-y-4">
               {#each incomeCategories as category}
-                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <div class="border border-white/10 rounded-lg overflow-hidden">
                   <!-- Category Header -->
-                  <div class="flex items-center justify-between p-4 bg-gray-50">
+                  <div class="flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 transition-colors">
                     <div class="flex items-center space-x-3">
                       <div 
                         class="w-4 h-4 rounded-full" 
                         style="background-color: {category.color}"
                       ></div>
                       <div>
-                        <div class="font-medium">{category.name}</div>
-                        <div class="text-sm text-gray-500">
+                        <div class="font-medium text-white">{category.name}</div>
+                        <div class="text-sm text-slate-400">
                           {getCategoryUsageCount(category.id)} transaksi
                         </div>
-                        <div class="text-sm font-semibold text-green-600">
+                        <div class="text-sm font-semibold text-green-400">
                           {formatCurrency(getCategoryIncomeAmount(category.id))}
                         </div>
                       </div>
@@ -345,7 +345,7 @@
                   <!-- Category Transactions -->
                   {#if expandedCategory === category.id}
                     {@const categoryTransactions = getCategoryTransactions(category.id)}
-                    <div class="p-4 border-t border-gray-200 bg-gray-50">
+                    <div class="p-4 border-t border-white/10 bg-black/20">
                       <CategoryTransactionList
                         transactions={categoryTransactions}
                         categoryName={category.name}
@@ -363,26 +363,26 @@
 
         <!-- Expense Categories -->
         <div class="card">
-          <h3 class="text-lg font-semibold mb-4 text-red-700">📉 Kategori Pengeluaran</h3>
+          <h3 class="text-lg font-semibold mb-4 text-red-400">📉 Kategori Pengeluaran</h3>
           {#if expenseCategories.length === 0}
-            <p class="text-gray-500 text-center py-4">Belum ada kategori pengeluaran</p>
+            <p class="text-slate-400 text-center py-4">Belum ada kategori pengeluaran</p>
           {:else}
             <div class="space-y-4">
               {#each expenseCategories as category}
-                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <div class="border border-white/10 rounded-lg overflow-hidden">
                   <!-- Category Header -->
-                  <div class="flex items-center justify-between p-4 bg-gray-50">
+                  <div class="flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 transition-colors">
                     <div class="flex items-center space-x-3">
                       <div 
                         class="w-4 h-4 rounded-full" 
                         style="background-color: {category.color}"
                       ></div>
                       <div>
-                        <div class="font-medium">{category.name}</div>
-                        <div class="text-sm text-gray-500">
+                        <div class="font-medium text-white">{category.name}</div>
+                        <div class="text-sm text-slate-400">
                           {getCategoryUsageCount(category.id)} transaksi
                         </div>
-                        <div class="text-sm font-semibold text-red-600">
+                        <div class="text-sm font-semibold text-red-400">
                           {formatCurrency(getCategoryExpenseAmount(category.id))}
                         </div>
                       </div>
@@ -432,7 +432,7 @@
                   <!-- Category Transactions -->
                   {#if expandedCategory === category.id}
                     {@const categoryTransactions = getCategoryTransactions(category.id)}
-                    <div class="p-4 border-t border-gray-200 bg-gray-50">
+                    <div class="p-4 border-t border-white/10 bg-black/20">
                       <CategoryTransactionList
                         transactions={categoryTransactions}
                         categoryName={category.name}
@@ -452,12 +452,12 @@
       <!-- Both Categories (if any) -->
       {#if bothCategories.length > 0}
         <div class="card mt-8">
-          <h3 class="text-lg font-semibold mb-4 text-blue-700">🔄 Kategori Universal</h3>
+          <h3 class="text-lg font-semibold mb-4 text-blue-400">🔄 Kategori Universal</h3>
           <div class="space-y-4">
             {#each bothCategories as category}
-              <div class="border border-gray-200 rounded-lg overflow-hidden">
+              <div class="border border-white/10 rounded-lg overflow-hidden">
                 <!-- Category Header -->
-                <div class="flex items-center justify-between p-4 bg-gray-50">
+                <div class="flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 transition-colors">
                   <div class="flex items-center space-x-3">
                     <div 
                       class="w-4 h-4 rounded-full" 
@@ -465,10 +465,10 @@
                     ></div>
                     <div>
                       <div class="font-medium">{category.name}</div>
-                      <div class="text-sm text-gray-500">
+                      <div class="text-sm text-slate-400">
                         {getCategoryUsageCount(category.id)} transaksi
                       </div>
-                      <div class="text-sm font-semibold text-blue-600">
+                      <div class="text-sm font-semibold text-blue-400">
                         {formatCurrency(getCategoryTotalAmount(category.id))}
                       </div>
                     </div>
@@ -540,24 +540,24 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="card text-center">
-        <div class="text-2xl font-bold text-green-600">
+        <div class="text-2xl font-bold text-green-400">
           {incomeCategories.length}
         </div>
-        <div class="text-sm text-gray-600">Kategori Pemasukan</div>
+        <div class="text-sm text-slate-300">Kategori Pemasukan</div>
       </div>
       
       <div class="card text-center">
-        <div class="text-2xl font-bold text-red-600">
+        <div class="text-2xl font-bold text-red-400">
           {expenseCategories.length}
         </div>
-        <div class="text-sm text-gray-600">Kategori Pengeluaran</div>
+        <div class="text-sm text-slate-300">Kategori Pengeluaran</div>
       </div>
       
       <div class="card text-center">
-        <div class="text-2xl font-bold text-blue-600">
+        <div class="text-2xl font-bold text-cyan-400">
           {$categories.length}
         </div>
-        <div class="text-sm text-gray-600">Total Kategori</div>
+        <div class="text-sm text-slate-300">Total Kategori</div>
       </div>
     </div>
   </div>

@@ -70,8 +70,8 @@
   }
 </script>
 
-<div class="bg-gray-50 p-4 rounded-lg border">
-  <h4 class="font-medium text-gray-900 mb-3">
+<div class="bg-slate-800/80 p-4 rounded-lg border border-white/10">
+  <h4 class="font-medium text-white mb-3">
     ➕ Tambah Transaksi ke "{categoryName}"
   </h4>
 
@@ -90,10 +90,10 @@
       <!-- Transaction Type (for 'both' categories) -->
       {#if categoryType === 'both'}
         <div>
-          <label for="type" class="block text-sm font-medium text-gray-700 mb-1">
+          <label for="type" class="block text-sm font-medium text-slate-300 mb-1">
             Tipe Transaksi
           </label>
-          <select id="type" bind:value={transaction.type} class="input-field">
+          <select id="type" bind:value={transaction.type} class="input-field bg-slate-700 text-white border-slate-600">
             <option value="income">Pemasukan</option>
             <option value="expense">Pengeluaran</option>
           </select>
@@ -102,7 +102,7 @@
 
       <!-- Amount -->
       <div class="{categoryType === 'both' ? '' : 'md:col-span-2'}">
-        <label for="amount" class="block text-sm font-medium text-gray-700 mb-1">
+        <label for="amount" class="block text-sm font-medium text-slate-300 mb-1">
           Jumlah (Rp)
         </label>
         <input
@@ -111,48 +111,48 @@
           bind:value={transaction.amount}
           min="0"
           step="1000"
-          class="input-field"
+          class="input-field bg-slate-700 text-white border-slate-600 focus:ring-blue-500"
           placeholder="0"
         />
       </div>
 
       <!-- Description -->
       <div class="md:col-span-2">
-        <label for="description" class="block text-sm font-medium text-gray-700 mb-1">
+        <label for="description" class="block text-sm font-medium text-slate-300 mb-1">
           Deskripsi
         </label>
         <input
           id="description"
           type="text"
           bind:value={transaction.description}
-          class="input-field"
+          class="input-field bg-slate-700 text-white border-slate-600 focus:ring-blue-500"
           placeholder="Masukkan deskripsi transaksi"
         />
       </div>
 
       <!-- Date -->
       <div>
-        <label for="date" class="block text-sm font-medium text-gray-700 mb-1">
+        <label for="date" class="block text-sm font-medium text-slate-300 mb-1">
           Tanggal
         </label>
         <input
           id="date"
           type="date"
           bind:value={transaction.date}
-          class="input-field"
+          class="input-field bg-slate-700 text-white border-slate-600 focus:ring-blue-500"
         />
       </div>
 
       <!-- Notes -->
       <div>
-        <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">
+        <label for="notes" class="block text-sm font-medium text-slate-300 mb-1">
           Catatan (Opsional)
         </label>
         <input
           id="notes"
           type="text"
           bind:value={transaction.notes}
-          class="input-field"
+          class="input-field bg-slate-700 text-white border-slate-600 focus:ring-blue-500"
           placeholder="Catatan tambahan..."
         />
       </div>

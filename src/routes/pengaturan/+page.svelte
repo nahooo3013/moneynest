@@ -228,8 +228,8 @@
 <div class="space-y-6 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
   <!-- Header -->
   <div>
-    <h1 class="text-3xl font-bold text-amber-900">Pengaturan</h1>
-    <p class="mt-2 text-amber-700">Kelola target keuangan dan pengaturan aplikasi</p>
+    <h1 class="text-3xl font-bold text-white">Pengaturan</h1>
+    <p class="mt-2 text-blue-200">Kelola target keuangan dan pengaturan aplikasi</p>
   </div>
 
   <!-- Financial Targets Section -->
@@ -263,7 +263,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Target Type -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Jenis Target</label>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Jenis Target</label>
             <select 
               bind:value={targetFormData.type}
               class="input-field"
@@ -276,7 +276,7 @@
           
           <!-- Amount -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Jumlah Target (Rp)</label>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Jumlah Target (Rp)</label>
             <input
               type="number"
               bind:value={targetFormData.amount}
@@ -290,7 +290,7 @@
           <!-- Category (for expense limits) -->
           {#if targetFormData.type === 'expense_limit'}
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
+              <label class="block text-sm font-medium text-slate-300 mb-1">Kategori</label>
               <select 
                 bind:value={targetFormData.category}
                 class="input-field"
@@ -306,7 +306,7 @@
           
           <!-- Period -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Periode</label>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Periode</label>
             <select 
               bind:value={targetFormData.period}
               class="input-field"
@@ -326,7 +326,7 @@
               bind:checked={targetFormData.active}
               class="rounded border-gray-300 text-finance-primary focus:ring-finance-primary"
             />
-            <span class="ml-2 text-sm text-gray-700">Target aktif</span>
+            <span class="ml-2 text-sm text-slate-300">Target aktif</span>
           </label>
         </div>
         
@@ -334,7 +334,7 @@
         <div class="flex justify-end space-x-2 mt-4">
           <button 
             on:click={handleCancelTarget}
-            class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50"
+            class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-slate-300 hover:bg-white/10"
           >
             Batal
           </button>
@@ -349,7 +349,7 @@
     {:else}
       <!-- Active Targets List -->
       {#if activeTargets.length === 0}
-        <p class="text-gray-500 text-center py-4">Belum ada target yang aktif</p>
+        <p class="text-slate-400 text-center py-4">Belum ada target yang aktif</p>
       {:else}
         <div class="space-y-4">
           {#each targetProgress as target}
@@ -366,7 +366,7 @@
                   <h4 class="font-medium">
                     {target.type === 'savings' ? '💰 Target Tabungan' : '🚨 Batas Pengeluaran'}
                   </h4>
-                  <p class="text-sm text-gray-600">
+                  <p class="text-sm text-slate-300">
                     {formatCurrency(target.amount)} per {target.period === 'monthly' ? 'bulan' : 'tahun'}
                   </p>
                   {#if target.type === 'expense_limit' && target.category}
@@ -379,7 +379,7 @@
                   
                   <!-- Progress Info -->
                   <div class="mt-2">
-                    <p class="text-xs text-gray-600">
+                    <p class="text-xs text-slate-300">
                       Terkumpul: {formatCurrency(target.totalSaved)} dari {formatCurrency(target.amount)}
                     </p>
                     <div class="w-full bg-amber-200 rounded-full h-2 mt-1">
@@ -388,7 +388,7 @@
                         style="width: {target.progressPercentage}%"
                       ></div>
                     </div>
-                    <p class="text-xs text-gray-600 mt-1">
+                    <p class="text-xs text-slate-300 mt-1">
                       {target.progressPercentage.toFixed(1)}% tercapai
                       {#if target.isAchieved}
                         <span class="font-bold text-green-600"> - TARGET TERCAPAI! 🎉</span>
@@ -438,7 +438,7 @@
       <div class="text-center p-4 border border-gray-200 rounded-lg">
         <div class="text-3xl mb-2">📤</div>
         <h4 class="font-medium mb-2">Export Data</h4>
-        <p class="text-sm text-gray-600 mb-3">
+        <p class="text-sm text-slate-300 mb-3">
           Unduh semua data Anda dalam format JSON
         </p>
         <button on:click={exportData} class="btn-primary w-full">
@@ -455,17 +455,17 @@
     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
       <div class="text-center">
         <div class="text-2xl font-bold text-blue-600" title="Jumlah transaksi dengan nilai lebih dari 0">{$transactions.filter(t => t.amount > 0).length}</div>
-        <div class="text-sm text-gray-600">Total Transaksi Aktif</div>
+        <div class="text-sm text-slate-300">Total Transaksi Aktif</div>
       </div>
       
       <div class="text-center">
         <div class="text-2xl font-bold text-green-600">{$categories.length}</div>
-        <div class="text-sm text-gray-600">Total Kategori</div>
+        <div class="text-sm text-slate-300">Total Kategori</div>
       </div>
       
       <div class="text-center">
         <div class="text-2xl font-bold text-purple-600">{$financialTargets.length}</div>
-        <div class="text-sm text-gray-600">Total Target</div>
+        <div class="text-sm text-slate-300">Total Target</div>
       </div>
     </div>
   </div>

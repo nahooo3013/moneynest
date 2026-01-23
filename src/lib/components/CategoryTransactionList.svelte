@@ -125,22 +125,22 @@
   {#if transactions.length === 0}
     <div class="text-center py-6">
       <div class="text-4xl mb-2">📊</div>
-      <p class="text-gray-500">Belum ada transaksi untuk kategori "{categoryName}"</p>
-      <p class="text-sm text-gray-400 mt-1">Tambahkan transaksi pertama Anda</p>
+      <p class="text-slate-400">Belum ada transaksi untuk kategori "{categoryName}"</p>
+      <p class="text-sm text-slate-500 mt-1">Tambahkan transaksi pertama Anda</p>
     </div>
   {:else}
     <div class="space-y-2">
       {#each transactions as transaction (transaction.id)}
         {@const displayType = editingTransactionId === transaction.id ? editingType : transaction.type}
-        <div class="flex items-center justify-between p-3 {displayType === 'income' ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'} border rounded-lg transition-colors duration-200">
+        <div class="flex items-center justify-between p-3 {displayType === 'income' ? 'bg-green-900/20 border-green-800/30' : 'bg-red-900/20 border-red-800/30'} border rounded-lg transition-colors duration-200">
           <div class="flex-1">
             <div class="flex items-center space-x-2">
               <span class="text-lg">
                 {displayType === 'income' ? '📈' : '📉'}
               </span>
               <div>
-                <div class="font-medium text-gray-900">{transaction.description || 'Tanpa deskripsi'}</div>
-                <div class="text-sm text-gray-600">
+                <div class="font-medium text-white">{transaction.description || 'Tanpa deskripsi'}</div>
+                <div class="text-sm text-slate-400">
                   {formatDate(transaction.date)}
                   {#if transaction.notes}
                     • {transaction.notes}
@@ -156,34 +156,34 @@
               <div class="space-y-3">
                 <!-- Description Input -->
                 <div class="flex items-center space-x-2">
-                  <label class="text-xs font-medium text-gray-600">Nama:</label>
+                  <label class="text-xs font-medium text-slate-400">Nama:</label>
                   <input
                     type="text"
                     bind:value={editingDescription}
                     on:keydown={handleKeydown}
-                    class="px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-40"
+                    class="px-2 py-1 text-sm border border-slate-600 bg-slate-700 text-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-40"
                     placeholder="Nama transaksi (opsional)"
                   />
                 </div>
                 
                 <!-- Date Input -->
                 <div class="flex items-center space-x-2">
-                  <label class="text-xs font-medium text-gray-600">Tanggal:</label>
+                  <label class="text-xs font-medium text-slate-400">Tanggal:</label>
                   <input
                     type="date"
                     bind:value={editingDate}
                     on:keydown={handleKeydown}
-                    class="px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-40"
+                    class="px-2 py-1 text-sm border border-slate-600 bg-slate-700 text-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-40"
                     required
                   />
                 </div>
                 
                 <!-- Transaction Type Selector -->
                 <div class="flex items-center space-x-2">
-                  <label class="text-xs font-medium text-gray-600">Tipe:</label>
+                  <label class="text-xs font-medium text-slate-400">Tipe:</label>
                   <select
                     bind:value={editingType}
-                    class="px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    class="px-2 py-1 text-sm border border-slate-600 bg-slate-700 text-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   >
                     <option value="income">📈 Pemasukan</option>
                     <option value="expense">📉 Pengeluaran</option>
@@ -192,14 +192,14 @@
                 
                 <!-- Amount Input -->
                 <div class="flex items-center space-x-2">
-                  <span class="text-sm font-medium {editingType === 'income' ? 'text-green-600' : 'text-red-600'}">
+                  <span class="text-sm font-medium {editingType === 'income' ? 'text-green-400' : 'text-red-400'}">
                     {editingType === 'income' ? '+' : '-'}
                   </span>
                   <input
                     type="number"
                     bind:value={editingAmount}
                     on:keydown={handleKeydown}
-                    class="w-28 px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    class="w-28 px-2 py-1 text-sm border border-slate-600 bg-slate-700 text-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     min="1"
                     step="1000"
                     placeholder="Jumlah"
@@ -210,14 +210,14 @@
                 <div class="flex space-x-1">
                   <button
                     on:click={handleSaveEdit}
-                    class="text-green-600 hover:text-green-800 text-xs font-medium px-2 py-1 bg-green-100 hover:bg-green-200 rounded transition-colors"
+                    class="text-green-400 hover:text-green-200 text-xs font-medium px-2 py-1 bg-green-900/40 hover:bg-green-800/60 rounded transition-colors"
                     title="Simpan perubahan (Enter)"
                   >
                     ✓ Simpan
                   </button>
                   <button
                     on:click={handleCancelEdit}
-                    class="text-gray-600 hover:text-gray-800 text-xs font-medium px-2 py-1 bg-gray-100 hover:bg-gray-200 rounded transition-colors"
+                    class="text-slate-400 hover:text-white text-xs font-medium px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded transition-colors"
                     title="Batal edit (Escape)"
                   >
                     ✕ Batal
@@ -226,20 +226,20 @@
               </div>
             {:else}
               <!-- Display Mode -->
-              <div class="font-medium {transaction.type === 'income' ? 'text-green-600' : 'text-red-600'}">
+              <div class="font-medium {transaction.type === 'income' ? 'text-green-400' : 'text-red-400'}">
                 {transaction.type === 'income' ? '+' : '-'}{new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(transaction.amount)}
               </div>
               <div class="flex space-x-1 mt-1">
                 <button
                   on:click={() => handleEdit(transaction.id)}
-                  class="text-blue-600 hover:text-blue-800 text-xs font-medium"
+                  class="text-blue-400 hover:text-blue-300 text-xs font-medium"
                   title="Edit transaksi"
                 >
                   ✏️ Edit
                 </button>
                 <button
                   on:click={() => handleDelete(transaction.id)}
-                  class="text-red-600 hover:text-red-800 text-xs font-medium"
+                  class="text-red-400 hover:text-red-300 text-xs font-medium"
                   title="Hapus transaksi"
                 >
                   🗑️ Hapus
@@ -252,14 +252,14 @@
     </div>
 
     <!-- Summary -->
-    <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+    <div class="mt-4 p-3 bg-blue-900/20 border border-blue-800/30 rounded-lg">
       <div class="grid grid-cols-2 gap-4 text-sm">
         <div>
-          <span class="text-gray-600">Total Transaksi:</span>
-          <span class="font-medium ml-1">{transactions.length}</span>
+          <span class="text-blue-200">Total Transaksi:</span>
+          <span class="font-medium ml-1 text-white">{transactions.length}</span>
         </div>
         <div>
-          <span class="text-gray-600">Total Nilai:</span>
+          <span class="text-blue-200">Total Nilai:</span>
           <span class="font-medium ml-1">
             {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(transactions.reduce((sum, t) => sum + (t.type === 'income' ? t.amount : -t.amount), 0))}
           </span>

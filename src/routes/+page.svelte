@@ -16,6 +16,7 @@
   let celebrationActive = false;
   let celebrationTarget = null;
   let monthlySavingsData = [];
+  let totalSavingsYear = 0; // New variable for annual savings
 
   function handleResetAllAmounts() {
     if (confirm('Apakah Anda yakin ingin mengatur semua nominal transaksi menjadi Rp 0?\n\nTindakan ini tidak dapat dibatalkan.')) {
@@ -37,12 +38,33 @@
   }
 
   function handleSetInitialBalance() {
-    const currentMonthStr = new Date().toISOString().slice(0, 7);
+    // Check if we should move to next month (Zero-Based Budgeting)
+    if ($editableMonthlyBalance === 0) {
+      if (confirm('Saldo bulan ini sudah Rp 0 (Habis/Teralokasi semua).\n\nApakah Anda ingin mengatur Saldo Awal untuk BULAN DEPAN?')) {
+         // Calculate next month
+         const date = new Date($currentMonth + '-01');
+         date.setMonth(date.getMonth() + 1);
+         const nextMonthStr = date.toISOString().slice(0, 7);
+         
+         const amount = parseFloat(prompt(`Masukkan saldo awal untuk bulan ${nextMonthStr}:`) || '0');
+         if (amount >= 0) {
+           initialMonthlyBalance.set(amount);
+           editableMonthlyBalance.set(amount);
+           currentMonth.set(nextMonthStr);
+           alert(`Berhasil berpindah ke periode bulan ${nextMonthStr} dengan saldo awal ${formatCurrency(amount)}`);
+           return;
+         }
+      }
+    }
+
+    const currentMonthStr = $currentMonth; // Use stored month as current context
     const amount = parseFloat(prompt('Masukkan saldo awal bulan ini:') || '0');
     
     if (amount >= 0) {
       // Set initial balance for the month
       initialMonthlyBalance.set(amount);
+      // Also update the current editable balance to match the initial balance
+      editableMonthlyBalance.set(amount);
       currentMonth.set(currentMonthStr);
       
       // Don't create any transactions when setting initial balance
@@ -57,8 +79,8 @@
       return;
     }
     
-    // Don't create any transactions when saving monthly balance
-    // The monthly balance should not directly affect the total income display
+    // Update the store with the new value
+    editableMonthlyBalance.set(editingMonthlyBalanceValue);
     isEditingMonthlyBalance = false;
   }
 
@@ -152,18 +174,9 @@
 
   // Calculate totals from transactions
   $: {
-    // Set total income to match the editable monthly balance (which is the remaining balance)
-    totalIncome = $editableMonthlyBalance;
-    
-    totalExpense = $transactions
-      .filter(t => t.type === 'expense')
-      .reduce((sum, t) => sum + t.amount, 0);
-    
-    balance = totalIncome - totalExpense;
-    
     // Calculate current month totals
-    const currentMonth = new Date().toISOString().slice(0, 7); // YYYY-MM
-    const monthlyTransactions = $transactions.filter(t => t.date.startsWith(currentMonth));
+    const currentMonthIso = new Date().toISOString().slice(0, 7); // YYYY-MM
+    const monthlyTransactions = $transactions.filter(t => t.date.startsWith(currentMonthIso));
     
     const monthlyIncome = monthlyTransactions
       .filter(t => t.type === 'income')
@@ -172,8 +185,14 @@
     const monthlyExpense = monthlyTransactions
       .filter(t => t.type === 'expense')
       .reduce((sum, t) => sum + t.amount, 0);
+
+    // Update display values to reflect CURRENT MONTH ONLY
+    totalIncome = monthlyIncome;
+    totalExpense = monthlyExpense;
+    balance = totalIncome - totalExpense;
     
-    // Set monthly balance to the remaining monthly balance
+    // Set monthly balance to the remaining monthly balance (Cash on Hand)
+    // This correctly includes Initial Balance + Income - Expense
     monthlyBalance = $editableMonthlyBalance;
     
     // Calculate savings progress
@@ -218,9 +237,12 @@
     });
     
     // Check if any target was just achieved for the first time
-    const newlyAchievedTarget = savingsProgress.find(target => target.isAchieved && target.progressPercentage >= 100);
-    if (newlyAchievedTarget) {
-      triggerCelebration(newlyAchievedTarget);
+    // ONLY TRIGGER if the monthly balance is 0 (all money allocated)
+    if (monthlyBalance === 0) {
+      const newlyAchievedTarget = savingsProgress.find(target => target.isAchieved && target.progressPercentage >= 100);
+      if (newlyAchievedTarget) {
+        triggerCelebration(newlyAchievedTarget);
+      }
     }
     
     // Prepare monthly savings data for the summary component in chronological order
@@ -241,6 +263,25 @@
         transactions: transactionsByMonth[month]
       }))
       .sort((a, b) => a.month.localeCompare(b.month)); // Sort ascending (chronological order)
+      
+    // Calculate Total Annual Savings
+    // Exactly matching logic in MonthlySavingsSummary.svelte
+    const currentYearStr = new Date().getFullYear().toString();
+    
+    // Find "Tabungan" category dynamically like in MonthlySavingsSummary
+    const savingsCategory = $categories.find(c => c.name === 'Tabungan');
+    const savingsCategoryId = savingsCategory ? savingsCategory.id : '11'; // Fallback to '11' if not found
+    
+    totalSavingsYear = $transactions
+      .filter(t => {
+        const isThisYear = t.date.startsWith(currentYearStr);
+        const isIncome = t.type === 'income';
+        // Match logic with MonthlySavingsSummary: Only count category 'Tabungan'
+        const isGeneralSavings = t.category === savingsCategoryId;
+        
+        return isThisYear && isIncome && isGeneralSavings;
+      })
+      .reduce((sum, t) => sum + t.amount, 0);
   }
 </script>
 
@@ -249,7 +290,7 @@
   <!-- Celebration Banner -->
   {#if celebrationActive && celebrationTarget}
     <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-      <div class="bg-gradient-to-br from-amber-600 to-amber-800 p-8 rounded-2xl shadow-2xl max-w-md w-full mx-4 text-center transform animate-pulse">
+      <div class="bg-gradient-to-br from-blue-600 to-indigo-800 p-8 rounded-2xl shadow-2xl max-w-md w-full mx-4 text-center transform animate-pulse">
         <div class="text-6xl mb-4">🎉</div>
         <h2 class="text-2xl font-bold text-white mb-2">Selamat!</h2>
         <p class="text-white mb-4">
@@ -257,7 +298,7 @@
         </p>
         <button 
           on:click={() => { celebrationActive = false; celebrationTarget = null; }}
-          class="bg-white text-amber-700 font-bold py-2 px-6 rounded-full hover:bg-gray-100 transition-colors"
+          class="bg-white text-blue-800 font-bold py-2 px-6 rounded-full hover:bg-gray-100 transition-colors"
         >
           Tutup
         </button>
@@ -267,41 +308,46 @@
 
   <!-- Header -->
   <div class="mb-8 text-center">
-    <h1 class="text-3xl md:text-4xl font-bold text-amber-800 mb-2">💰 Aplikasi Pengelola Keuangan Pribadi</h1>
-    <p class="text-gray-700">Kelola keuangan Anda dengan mudah dan efisien</p>
+    <h1 class="text-3xl md:text-4xl font-bold text-white mb-2 drop-shadow-lg">💰 Aplikasi Pengelola Keuangan Pribadi</h1>
+    <p class="text-blue-100">Kelola keuangan Anda dengan mudah dan efisien</p>
   </div>
 
   <!-- Monthly Balance Card -->
-  <div class="mb-8 card bg-gradient-to-r from-amber-700/90 to-amber-800/90 text-white backdrop-blur-lg border border-white/20 rounded-xl shadow-lg p-6">
+  <div class="mb-8 card bg-gradient-to-r from-slate-800/90 to-blue-900/90 text-white backdrop-blur-lg border border-white/10 rounded-xl shadow-lg p-6">
     <div class="flex flex-col md:flex-row md:items-center md:justify-between">
       <div class="flex-1">
         <p class="text-sm font-medium text-white/80">Saldo Bulan Ini</p>
         <p class="text-xs text-white/60 mb-1">Saldo awal: {formatCurrency($initialMonthlyBalance)}</p>
         {#if isEditingMonthlyBalance}
-          <div class="flex items-center space-x-2 mt-1">
-            <input
-              type="number"
-              bind:value={editingMonthlyBalanceValue}
-              on:keydown={handleKeydown}
-              class="bg-white/20 border border-white/30 rounded px-2 py-1 text-white placeholder-white/60 text-lg font-bold w-32"
-              placeholder="0"
-              min="0"
-              autofocus
-            />
-            <button
-              on:click={handleSaveMonthlyBalance}
-              class="bg-white/20 hover:bg-white/30 rounded px-2 py-1 text-xs font-medium transition-colors"
-              title="Simpan"
-            >
-              ✓
-            </button>
-            <button
-              on:click={handleCancelEditMonthlyBalance}
-              class="bg-white/20 hover:bg-white/30 rounded px-2 py-1 text-xs font-medium transition-colors"
-              title="Batal"
-            >
-              ✗
-            </button>
+          <div class="flex flex-col">
+            <div class="flex items-center space-x-2 mt-1">
+              <input
+                type="number"
+                bind:value={editingMonthlyBalanceValue}
+                on:keydown={handleKeydown}
+                class="bg-white/20 border border-white/30 rounded px-2 py-1 text-white placeholder-white/60 text-lg font-bold w-32"
+                placeholder="0"
+                min="0"
+                autofocus
+              />
+              <button
+                on:click={handleSaveMonthlyBalance}
+                class="bg-white/20 hover:bg-white/30 rounded px-2 py-1 text-xs font-medium transition-colors"
+                title="Simpan"
+              >
+                ✓
+              </button>
+              <button
+                on:click={handleCancelEditMonthlyBalance}
+                class="bg-white/20 hover:bg-white/30 rounded px-2 py-1 text-xs font-medium transition-colors"
+                title="Batal"
+              >
+                ✗
+              </button>
+            </div>
+            <p class="text-sm text-white/90 mt-1 font-medium italic">
+              {formatCurrency(editingMonthlyBalanceValue)}
+            </p>
           </div>
         {:else}
           <div class="flex items-center space-x-2">
@@ -345,7 +391,7 @@
   </div>
 
   <!-- Financial Summary Cards -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
     <!-- Total Income -->
     <div class="card bg-gradient-to-br from-green-500 to-green-600 text-white rounded-xl shadow-lg p-6 backdrop-blur-lg border border-white/20">
       <div class="flex items-center">
@@ -375,6 +421,17 @@
         <div>
           <div class="text-sm opacity-90">Saldo Bersih</div>
           <div class="text-2xl font-bold">{formatCurrency(balance)}</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Total Annual Savings -->
+    <div class="card bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-xl shadow-lg p-6 backdrop-blur-lg border border-white/20">
+      <div class="flex items-center">
+        <div class="text-3xl mr-4">💎</div>
+        <div>
+          <div class="text-sm opacity-90">Total Tabungan {new Date().getFullYear()}</div>
+          <div class="text-2xl font-bold">{formatCurrency(totalSavingsYear)}</div>
         </div>
       </div>
     </div>

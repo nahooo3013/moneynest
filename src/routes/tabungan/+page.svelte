@@ -33,8 +33,8 @@
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
   <div class="mb-8">
-    <h1 class="text-3xl font-bold text-amber-900">📊 Rekapan Tabungan Bulanan</h1>
-    <p class="mt-2 text-amber-700">Lihat progres menabung Anda setiap bulan</p>
+    <h1 class="text-3xl font-bold text-white">📊 Rekapan Tabungan Bulanan</h1>
+    <p class="mt-2 text-blue-200">Lihat progres menabung Anda setiap bulan</p>
   </div>
   
   <MonthlySavingsSummary monthlyData={monthlySavingsData} />
